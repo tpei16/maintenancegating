@@ -456,7 +456,7 @@ def figure(panels: list) -> None:
             ax.spines[s].set_visible(False)
         ax.tick_params(labelsize=8.5)
     h = [mean, band, lift, rule]
-    lab = ["Evidence gating, mean", "Evidence gating, range", "Pooled-lift rule (lift ≥ 2)",
+    lab = ["Assessment, mean", "Assessment, range", "Pooled-lift rule (lift ≥ 2)",
            "Count-based rule"]
     leg = fig.legend(h, lab, loc="upper center", bbox_to_anchor=(0.5, -0.06), ncol=len(h), fontsize=8,
                      frameon=True, edgecolor=INK, fancybox=False, framealpha=1.0,
