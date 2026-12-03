@@ -47,7 +47,7 @@ def main():
 
     # ---- (a) building systems by campus
     x = np.arange(len(order)); w = 0.38
-    ax1.bar(x - w / 2, peer, w, color=BLUE_L, edgecolor=NAVY_D, lw=0.8, label="supported from peers")
+    ax1.bar(x - w / 2, peer, w, color=BLUE_L, edgecolor=NAVY_D, lw=0.8, label="supported from source campuses")
     ax1.bar(x + w / 2, local, w, color=CORAL_L, edgecolor=CORAL_D, lw=0.8, label="validated on own records")
     ax1.set_xticks(x)
     ax1.set_xticklabels([f"{c}\n({q})" for c, q in zip(order, qs)], fontsize=8.5)
@@ -64,8 +64,8 @@ def main():
     e["cls"] = np.select(
         [e.local & e.peer, e.local & ~e.peer, ~e.local & e.peer, ~e.local & ~e.peer],
         [0, 1, 2, 3])
-    labels = ["validated locally;\nsupported by peers", "validated locally;\nnot supported by peers",
-              "no local evaluation;\nsupported by peers", "no local evaluation;\nnot supported by peers"]
+    labels = ["validated locally;\nsupported from source campuses", "validated locally;\nnot supported from source campuses",
+              "no local evaluation;\nsupported from source campuses", "no local evaluation;\nnot supported from source campuses"]
     rng = np.random.default_rng(7)
     ypos = [3, 2, 1, 0]
     ticks = []
