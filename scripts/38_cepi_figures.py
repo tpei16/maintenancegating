@@ -12,6 +12,7 @@ import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Patch
+from matplotlib.lines import Line2D
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -61,6 +62,9 @@ def gate_heatmap():
         # bar edge whenever S is near half, and is unreadable in either colour.
         ax.text(len(GATES) + 0.25 + 0.96 + 0.08, y + 0.45, f"{s:.2f}", ha="left",
                 va="center", fontsize=8.6, color=INK, fontweight="bold")
+    # support level S = 2/3 on the score column
+    xs = len(GATES) + 0.25 + 0.94 * (2.0 / 3.0) + 0.02
+    ax.plot([xs, xs], [-0.05, n - 0.05], ls=(0, (3, 2)), lw=0.9, color=INK, zorder=5)
     ax.set_xlim(-0.05, len(GATES) + 2.05)
     ax.set_ylim(-0.15, n)
     ax.set_xticks([j + 0.47 for j in range(len(GATES))] + [len(GATES) + 0.73])
@@ -74,8 +78,9 @@ def gate_heatmap():
         s.set_visible(False)
     ax.grid(False)
     handles = [Patch(facecolor=CMAP[v], edgecolor=EDGE[v], label=LAB[v]) for v in (1.0, 0.5, 0.0)]
+    handles.append(Line2D([0], [0], ls=(0, (3, 2)), lw=0.9, color=INK, label="support level $S = 2/3$"))
     ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.42, -0.085),
-              ncol=3, fontsize=8, handlelength=1.1, columnspacing=1.4,
+              ncol=4, fontsize=8, handlelength=1.6, columnspacing=1.4,
               frameon=True, edgecolor=INK, borderpad=0.5).get_frame().set_linewidth(0.5)
     fig.savefig(FIG / "fig_cepi_gates.pdf"); fig.savefig(FIG / "fig_cepi_gates.png", dpi=300)
     plt.close(fig); print("[fig] fig_cepi_gates")

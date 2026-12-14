@@ -72,15 +72,22 @@ def main():
     ypos = [3, 2, 1, 0]
     ticks = []
     for k in range(4):
-        v = e.loc[e.cls == k, "lift_2017_2019"].to_numpy()
+        g = e.loc[e.cls == k]
+        v = g["lift_2017_2019"].to_numpy()
         jit = rng.uniform(-0.24, 0.24, len(v))
-        col, edge = (BLUE_L, NAVY_D) if k in (0, 2) else (CORAL_L, CORAL_D)
-        ax2.scatter(v, ypos[k] + jit, s=15, facecolor=col, edgecolor=edge, lw=0.7, zorder=3)
+        if k in (0, 2):
+            ax2.scatter(v, ypos[k] + jit, s=15, facecolor=BLUE_L, edgecolor=NAVY_D, lw=0.7, zorder=3)
+        else:
+            ns = g["S_peer"].isna().to_numpy()   # pairs without an evidence score
+            ax2.scatter(v[~ns], ypos[k] + jit[~ns], s=15, facecolor=CORAL_L, edgecolor=CORAL_D,
+                        lw=0.7, zorder=3)
+            ax2.scatter(v[ns], ypos[k] + jit[ns], s=17, marker="s", facecolor="white",
+                        edgecolor=INK, lw=0.7, zorder=3)
         ax2.plot([np.median(v)] * 2, [ypos[k] - 0.34, ypos[k] + 0.34], color=INK, lw=1.4, zorder=4)
         ticks.append(f"{labels[k]}\n(n = {len(v)})")
     ax2.axvline(2.0, color=SLATE, lw=0.9, ls=(0, (4, 3)), zorder=1)
     ax2.set_yticks(ypos); ax2.set_yticklabels(ticks, fontsize=8.2)
-    ax2.set_ylim(-1.75, 3.6)   # empty band at the bottom holds the legend
+    ax2.set_ylim(-2.35, 3.6)   # empty band at the bottom holds the legend
     ax2.set_xlabel("Top-decile lift, 2017 to 2019", fontsize=9)
     ax2.set_xlim(0, max(9.0, float(e.lift_2017_2019.max()) + 0.6))
     ax2.set_title("(b)", loc="left", fontsize=9.5, fontweight="bold")
@@ -88,7 +95,9 @@ def main():
     hl = [Line2D([], [], ls="", marker="o", ms=4.5, mfc=BLUE_L, mec=NAVY_D, mew=0.7,
                  label="supported from source campuses"),
           Line2D([], [], ls="", marker="o", ms=4.5, mfc=CORAL_L, mec=CORAL_D, mew=0.7,
-                 label="not supported or no score")]
+                 label="not supported"),
+          Line2D([], [], ls="", marker="s", ms=4.3, mfc="white", mec=INK, mew=0.7,
+                 label="no score")]
     ax2.legend(handles=hl, loc="lower right", fontsize=8.2, frameon=True, edgecolor=INK,
                fancybox=False, framealpha=1.0, handletextpad=0.3,
                borderaxespad=0.3).get_frame().set_linewidth(0.5)

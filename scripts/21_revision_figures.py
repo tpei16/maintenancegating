@@ -84,7 +84,7 @@ def fig_persistence():
     # which invited the reader to take the line FOR the 15% rate. It marked
     # nothing, so it is gone; the note alone carries the comparison.
     ax.text(len(ks) - 1, 44.6,
-            f"unconditional high-burden rate $\\approx$ {bs['marginal_severe_rate_active']:.0%}"
+            f"high-burden rate given reactive labor at $t$ $\\approx$ {bs['marginal_severe_rate_active']:.0%}"
             ", far below this axis",
             ha="right", va="bottom", fontsize=8.6, color=INK, style="italic")
     ax.set_xlim(-0.25, len(ks) - 0.75)
