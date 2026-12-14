@@ -1,0 +1,235 @@
+{
+  "source": "results/tables/fold_gate_verdicts.csv",
+  "n_pairs": 141,
+  "n_evaluable": 95,
+  "n_shortfalls": 7,
+  "n_two_fold": 88,
+  "rules": {
+    "evidence_score": {
+      "supported": 77,
+      "supported_two_fold": 74,
+      "supported_share_wilson": [
+        96.1,
+        89.2,
+        98.7
+      ],
+      "not_supported": 18,
+      "not_supported_two_fold": 14,
+      "not_supported_share_wilson": [
+        77.8,
+        54.8,
+        91.0
+      ],
+      "shortfalls_withheld": 4,
+      "two_fold_withheld": 14,
+      "median_lift_supported": 4.25,
+      "median_lift_not_supported": 3.7,
+      "withheld_pairs": [
+        "1:C20:1.830",
+        "1:D10:3.633",
+        "1:G20:7.228",
+        "10:C20:1.996",
+        "10:D10:1.070",
+        "10:F10:3.829",
+        "11:C20:3.117",
+        "11:D10:4.511",
+        "11:F10:5.482",
+        "11:G20:3.918",
+        "2:B30:4.261",
+        "3:C20:2.053",
+        "3:D10:1.664",
+        "4:D10:3.536",
+        "4:G20:3.769",
+        "5:D10:7.573",
+        "6:C20:3.289",
+        "6:F10:4.967"
+      ]
+    },
+    "plain_mean": {
+      "supported": 77,
+      "supported_two_fold": 74,
+      "supported_share_wilson": [
+        96.1,
+        89.2,
+        98.7
+      ],
+      "not_supported": 18,
+      "not_supported_two_fold": 14,
+      "not_supported_share_wilson": [
+        77.8,
+        54.8,
+        91.0
+      ],
+      "shortfalls_withheld": 4,
+      "two_fold_withheld": 14,
+      "median_lift_supported": 4.25,
+      "median_lift_not_supported": 3.7,
+      "withheld_pairs": [
+        "1:C20:1.830",
+        "1:D10:3.633",
+        "1:G20:7.228",
+        "10:C20:1.996",
+        "10:D10:1.070",
+        "10:F10:3.829",
+        "11:C20:3.117",
+        "11:D10:4.511",
+        "11:F10:5.482",
+        "11:G20:3.918",
+        "2:B30:4.261",
+        "3:C20:2.053",
+        "3:D10:1.664",
+        "4:D10:3.536",
+        "4:G20:3.769",
+        "5:D10:7.573",
+        "6:C20:3.289",
+        "6:F10:4.967"
+      ]
+    },
+    "count_based_rule_prespecified": {
+      "supported": 83,
+      "supported_two_fold": 78,
+      "supported_share_wilson": [
+        94.0,
+        86.7,
+        97.4
+      ],
+      "not_supported": 12,
+      "not_supported_two_fold": 10,
+      "not_supported_share_wilson": [
+        83.3,
+        55.2,
+        95.3
+      ],
+      "shortfalls_withheld": 2,
+      "two_fold_withheld": 10,
+      "median_lift_supported": 4.21,
+      "median_lift_not_supported": 3.8,
+      "withheld_pairs": [
+        "1:C20:1.830",
+        "1:G20:7.228",
+        "10:C20:1.996",
+        "10:F10:3.829",
+        "11:C20:3.117",
+        "11:F10:5.482",
+        "11:G20:3.918",
+        "2:B30:4.261",
+        "3:C20:2.053",
+        "4:G20:3.769",
+        "6:C20:3.289",
+        "6:F10:4.967"
+      ]
+    },
+    "accept_every_system": {
+      "supported": 95,
+      "supported_two_fold": 88,
+      "supported_share_wilson": [
+        92.6,
+        85.6,
+        96.4
+      ],
+      "not_supported": 0,
+      "not_supported_two_fold": 0,
+      "not_supported_share_wilson": null,
+      "shortfalls_withheld": 0,
+      "two_fold_withheld": 0,
+      "median_lift_supported": 4.05,
+      "median_lift_not_supported": null,
+      "withheld_pairs": []
+    },
+    "transfer_alone_fail_withholds": {
+      "supported": 90,
+      "supported_two_fold": 83,
+      "supported_share_wilson": [
+        92.2,
+        84.8,
+        96.2
+      ],
+      "not_supported": 5,
+      "not_supported_two_fold": 5,
+      "not_supported_share_wilson": [
+        100.0,
+        56.6,
+        100.0
+      ],
+      "shortfalls_withheld": 0,
+      "two_fold_withheld": 5,
+      "median_lift_supported": 4.04,
+      "median_lift_not_supported": 4.51,
+      "withheld_pairs": [
+        "11:C20:3.117",
+        "11:D10:4.511",
+        "11:F10:5.482",
+        "4:D10:3.536",
+        "5:D10:7.573"
+      ]
+    },
+    "transfer_alone_caution_or_fail_withholds": {
+      "supported": 73,
+      "supported_two_fold": 70,
+      "supported_share_wilson": [
+        95.9,
+        88.6,
+        98.6
+      ],
+      "not_supported": 22,
+      "not_supported_two_fold": 18,
+      "not_supported_share_wilson": [
+        81.8,
+        61.5,
+        92.7
+      ],
+      "shortfalls_withheld": 4,
+      "two_fold_withheld": 18,
+      "median_lift_supported": 4.21,
+      "median_lift_not_supported": 3.8,
+      "withheld_pairs": [
+        "1:C20:1.830",
+        "1:D10:3.633",
+        "1:G20:7.228",
+        "10:C20:1.996",
+        "10:D10:1.070",
+        "10:E20:5.395",
+        "10:F10:3.829",
+        "11:B30:4.873",
+        "11:C20:3.117",
+        "11:D10:4.511",
+        "11:F10:5.482",
+        "11:G20:3.918",
+        "2:B30:4.261",
+        "3:C20:2.053",
+        "3:D10:1.664",
+        "4:B30:2.716",
+        "4:D10:3.536",
+        "4:G20:3.769",
+        "5:D10:7.573",
+        "6:B30:4.375",
+        "6:C20:3.289",
+        "6:F10:4.967"
+      ]
+    }
+  },
+  "success_cutoff_sensitivity": {
+    "2.0": {
+      "supported": [
+        74,
+        77
+      ],
+      "not_supported": [
+        14,
+        18
+      ],
+      "difference_points": 18.3
+    },
+    "1.75": {
+      "supported": [
+        75,
+        77
+      ],
+      "not_supported": [
+        16,
+        18
+      ],
+      "difference_points": 8.5
+    }
+  }
+}

@@ -43,7 +43,7 @@ def main():
     qs = [meta[c]["quarters_before_2017"] for c in order]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.6, 3.0),
-                                   gridspec_kw={"width_ratios": [1.0, 0.85], "wspace": 0.80})
+                                   gridspec_kw={"width_ratios": [1.0, 0.85], "wspace": 0.45})
 
     # ---- (a) building systems by campus
     x = np.arange(len(order)); w = 0.38
@@ -64,8 +64,10 @@ def main():
     e["cls"] = np.select(
         [e.local & e.peer, e.local & ~e.peer, ~e.local & e.peer, ~e.local & ~e.peer],
         [0, 1, 2, 3])
-    labels = ["validated locally;\nsupported from source campuses", "validated locally;\nnot supported from source campuses",
-              "no local evaluation;\nsupported from source campuses", "no local evaluation;\nnot supported from source campuses"]
+    # Short group labels: the assessment from source campuses is carried by the
+    # marker colour and named in the legend, so the labels stay clear of panel (a).
+    labels = ["Validated locally", "Validated locally",
+              "No local evaluation", "No local evaluation"]
     rng = np.random.default_rng(7)
     ypos = [3, 2, 1, 0]
     ticks = []
@@ -75,13 +77,21 @@ def main():
         col, edge = (BLUE_L, NAVY_D) if k in (0, 2) else (CORAL_L, CORAL_D)
         ax2.scatter(v, ypos[k] + jit, s=15, facecolor=col, edgecolor=edge, lw=0.7, zorder=3)
         ax2.plot([np.median(v)] * 2, [ypos[k] - 0.34, ypos[k] + 0.34], color=INK, lw=1.4, zorder=4)
-        ticks.append(f"{labels[k]} (n = {len(v)})")
+        ticks.append(f"{labels[k]}\n(n = {len(v)})")
     ax2.axvline(2.0, color=SLATE, lw=0.9, ls=(0, (4, 3)), zorder=1)
     ax2.set_yticks(ypos); ax2.set_yticklabels(ticks, fontsize=8.2)
-    ax2.set_ylim(-0.6, 3.6)
+    ax2.set_ylim(-1.75, 3.6)   # empty band at the bottom holds the legend
     ax2.set_xlabel("Top-decile lift, 2017 to 2019", fontsize=9)
     ax2.set_xlim(0, max(9.0, float(e.lift_2017_2019.max()) + 0.6))
     ax2.set_title("(b)", loc="left", fontsize=9.5, fontweight="bold")
+    from matplotlib.lines import Line2D
+    hl = [Line2D([], [], ls="", marker="o", ms=4.5, mfc=BLUE_L, mec=NAVY_D, mew=0.7,
+                 label="supported from source campuses"),
+          Line2D([], [], ls="", marker="o", ms=4.5, mfc=CORAL_L, mec=CORAL_D, mew=0.7,
+                 label="not supported or no score")]
+    ax2.legend(handles=hl, loc="lower right", fontsize=8.2, frameon=True, edgecolor=INK,
+               fancybox=False, framealpha=1.0, handletextpad=0.3,
+               borderaxespad=0.3).get_frame().set_linewidth(0.5)
     ax2.grid(False); ax2.grid(axis="x", color=GRIDC, lw=0.5); ax2.set_axisbelow(True)
 
     for ax in (ax1, ax2):
