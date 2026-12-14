@@ -1,0 +1,24 @@
+rule,label,supported_of_141,heldout_supported,heldout_false_withholding,heldout_detected,forward_supported,forward_false_withholding,forward_detected,coldstart_supported,coldstart_false_withholding,coldstart_detected,withheld_none_0_0,withheld_partial_permutation_1_0.25,withheld_partial_permutation_1_0.5,withheld_reversal_1_0.25,withheld_reversal_1_0.5,withheld_partial_permutation_0.75_0.5,withheld_partial_permutation_0.5_1,withheld_permutation_all_campuses_66
+full,Full five-gate rule (S >= 2/3),98,77,14/88,4/7,61,26/80,4/11,22,7/22,2/9,0.0,0.1306,0.9833,0.6083,0.9952,0.3492,0.1444,1.0
+drop_data_sufficiency,Without data sufficiency,106,79,12/88,4/7,64,23/80,4/11,23,6/22,2/9,0.0,0.1373,0.9833,0.6282,0.9968,0.3667,0.175,1.0
+drop_risk_concentration,Without risk concentration,82,73,18/88,4/7,45,39/80,7/11,17,9/22,5/9,0.0238,0.1425,0.9837,0.6282,0.9968,0.369,0.177,1.0
+drop_transfer_stability,Without transfer stability,96,76,15/88,4/7,62,25/80,4/11,22,7/22,2/9,0.0238,0.0813,0.2135,0.5643,0.925,0.0639,0.0468,1.0
+drop_risk_gradient,Without risk-gradient reliability,88,74,17/88,4/7,48,36/80,7/11,17,9/22,5/9,0.0,0.1008,0.9702,0.1175,0.9897,0.3365,0.1401,1.0
+drop_prior_record_trace,Without prior-record trace,94,77,14/88,4/7,62,25/80,4/11,22,7/22,2/9,0.0,0.1306,0.9833,0.6083,0.9952,0.3492,0.1444,1.0
+pass_data_sufficiency,Data sufficiency set to pass,126,85,8/88,2/7,78,9/80,4/11,27,2/22,2/9,0.0,0.1167,0.981,0.6,0.9952,0.3421,0.1389,1.0
+pass_risk_concentration,Risk concentration set to pass,98,77,14/88,4/7,61,26/80,4/11,22,7/22,2/9,0.0,0.1306,0.9833,0.6083,0.9952,0.3492,0.1444,1.0
+pass_transfer_stability,Transfer stability set to pass,107,83,10/88,2/7,72,16/80,3/11,24,5/22,2/9,0.0,0.056,0.2,0.5524,0.9218,0.0444,0.031,1.0
+pass_risk_gradient,Risk-gradient reliability set to pass,104,80,13/88,2/7,66,21/80,4/11,24,5/22,2/9,0.0,0.0802,0.9639,0.1004,0.9877,0.3254,0.131,1.0
+pass_prior_record_trace,Prior-record trace set to pass,110,84,10/88,1/7,72,15/80,4/11,24,5/22,2/9,0.0,0.1167,0.981,0.6,0.9952,0.3421,0.1389,1.0
+count_only,Count only (data sufficiency not at fail),117,89,6/88,0/7,75,13/80,3/11,24,5/22,2/9,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+count_trace,Count + trace (= count-based rule),107,83,10/88,2/7,69,19/80,3/11,24,5/22,2/9,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+count_transfer,Count + transfer (neither at fail),113,85,10/88,0/7,72,15/80,4/11,24,5/22,2/9,0.0,0.0802,0.9639,0.0988,0.9865,0.3254,0.131,1.0
+prerequisites,"Three prerequisites, none at fail",110,84,10/88,1/7,72,15/80,4/11,24,5/22,2/9,0.0,0.1167,0.981,0.6,0.9952,0.3421,0.1389,1.0
+transfer_fail,"Transfer only, fail withholds",136,90,5/88,0/7,84,4/80,3/11,29,1/22,1/9,0.0,0.0802,0.9639,0.0988,0.9865,0.3254,0.131,1.0
+transfer_caution,"Transfer only, caution or fail withholds",83,73,18/88,4/7,17,67/80,7/11,17,9/22,5/9,0.0119,0.9726,0.9988,0.9905,1.0,0.7968,0.5083,1.0
+gradient_only,"Risk gradient only, fail withholds",137,93,1/88,1/7,83,6/80,2/11,27,2/22,2/9,0.0,0.056,0.2,0.5524,0.9218,0.0444,0.031,1.0
+transfer_gradient,"Transfer + gradient, a fail withholds",133,89,5/88,1/7,80,7/80,4/11,27,2/22,2/9,0.0,0.1167,0.981,0.6,0.9952,0.3421,0.1389,1.0
+mean,Unweighted mean of gate scores >= 2/3,99,77,14/88,4/7,61,26/80,4/11,22,7/22,2/9,0.0,0.0675,0.2171,0.1056,0.9381,0.075,0.0929,1.0
+partially_pooled,"Partially pooled, P >= 0.8",112,84,9/88,2/7,76,13/80,2/11,25,4/22,2/9,0.0357,0.9754,0.9984,0.9984,1.0,0.9056,0.5889,
+pooled_lift,Pooled lift >= 2,138,95,0/88,0/7,88,2/80,1/11,29,1/22,1/9,0.0,0.0008,0.004,0.0171,0.1591,0.0,0.0,0.3317
+accept_all,Accept every system,141,95,0/88,0/7,91,0/80,0/11,31,0/22,0/9,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
