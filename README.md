@@ -1,7 +1,8 @@
 # Peer-campus work-order evidence for building-system-level screening of reactive maintenance workload
 
-Reproduction code and result files for the paper *Assessing Peer-Campus Work-Order Evidence for
-Building-System-Level Screening of Reactive Maintenance Workload*.
+Reproduction code and result files for the paper *Cross-Site Evidence Assessment for Screening
+Reactive Maintenance Workloads in Building Systems*. The Supplemental Materials of the paper
+(Sections S1 to S28) are in [`supplemental_materials/`](supplemental_materials/).
 
 A risk screening model trained on the work orders of a computerized maintenance management
 system (CMMS) is usually validated by one accuracy figure pooled over a portfolio, whereas a
@@ -15,7 +16,7 @@ reliability and prior-record trace. Three of the gates are prerequisites, and th
 combined by a non-compensatory rule. Every model and every threshold behind the verdict
 for a campus excludes that campus, so no outcome of a portfolio informs the rule applied to it.
 A building system is referred to as supported when *S* is at least 2/3. A high-risk unit (*R* of
-at least 0.90) of a supported building system opens a maintenance decision task. A high-risk
+at least 0.90) of a supported building system goes directly to engineer review. A high-risk
 unit of a building system that is not supported enters condition verification first, in a queue ordered by *R*.
 
 The verdict states whether the work-order records of peer campuses meet stated criteria for
@@ -106,7 +107,7 @@ The result files keep the identifiers under which the analysis was written.
 | hard gates | prerequisite gates |
 | `calibration_reliability`, `risk_gradient` | risk-gradient reliability gate |
 | `antecedent_signal`, `zero_prior`, no-antecedent share | prior-record trace gate and its quantity |
-| `pma`, `verify`, `continue`, `watch` | maintenance decision task, condition verification, standard maintenance, watch list |
+| `pma`, `verify`, `continue`, `watch` | engineer review, condition verification, standard maintenance, watch list |
 | `W`, `B` (bootstrap) | buildings resampled within campuses; campuses resampled, then buildings |
 | `deranged` | scores permuted within campus and quarter (permuted-score test) |
 | `count_rule_*` in `route_aligned_evaluation.csv` | the prior-year count of reactive work orders used as a risk score |
