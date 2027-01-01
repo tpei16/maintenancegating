@@ -1,0 +1,94 @@
+{
+  "score_distribution": {
+    "Certified strata": {
+      "n_missed": 14877,
+      "n_captured": 19664,
+      "median_R_missed": 0.767,
+      "share_missed_below_median_R": 0.144,
+      "share_missed_in_bottom_quartile": 0.036
+    },
+    "Uncertified strata": {
+      "n_missed": 966,
+      "n_captured": 73,
+      "median_R_missed": 0.6,
+      "share_missed_below_median_R": 0.366,
+      "share_missed_in_bottom_quartile": 0.138
+    },
+    "highest_no_antecedent_stratum": {
+      "system": "C20",
+      "n_positives": 174,
+      "median_R": 0.537,
+      "share_below_R_0.5": 0.42
+    }
+  },
+  "vignette": {
+    "campus": "3",
+    "quarter_index": 8052,
+    "active_cells_this_quarter": 2096,
+    "capacity_rho": 0.9,
+    "flagged_units": 210,
+    "decision_queue": 184,
+    "verification_queue": 26,
+    "verification_by_system": {
+      "D10": 18,
+      "C20": 8
+    },
+    "top_verification_tasks": [
+      {
+        "system": "C20",
+        "R": 0.975,
+        "S": 0.5,
+        "CEPI": 0.487
+      },
+      {
+        "system": "C20",
+        "R": 0.961,
+        "S": 0.5,
+        "CEPI": 0.481
+      },
+      {
+        "system": "C20",
+        "R": 0.957,
+        "S": 0.5,
+        "CEPI": 0.478
+      },
+      {
+        "system": "C20",
+        "R": 0.924,
+        "S": 0.5,
+        "CEPI": 0.462
+      },
+      {
+        "system": "C20",
+        "R": 0.916,
+        "S": 0.5,
+        "CEPI": 0.458
+      }
+    ],
+    "certificates_in_play": {
+      "B20": 0.9,
+      "B30": 0.7,
+      "C10": 1.0,
+      "C20": 0.5,
+      "C30": 1.0,
+      "D10": 0.6,
+      "D20": 1.0,
+      "D30": 1.0,
+      "D40": 1.0,
+      "D50": 1.0,
+      "E10": 1.0,
+      "E20": 1.0,
+      "G20": 0.7
+    },
+    "minimum_fields_required": [
+      "university id",
+      "building id",
+      "system code",
+      "work-order start date",
+      "maintenance category (PPM/UPM)",
+      "labor hours"
+    ],
+    "minimum_history": "four quarters of prior activity per cell for the trajectory gate",
+    "compute": "45 model fits and one post-processing pass; 1.7 min on 6 cores here"
+  }
+}
